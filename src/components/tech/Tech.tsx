@@ -2,7 +2,7 @@ import { translate } from "../../languages";
 import { useContext } from "react";
 import { LanguageContext } from "../../Context";
 import { IoLogoReact, IoLogoNodejs } from "react-icons/io5";
-import { FaGitAlt, FaGithub, FaJava } from "react-icons/fa";
+import { FaAws, FaGitAlt, FaGithub, FaJava } from "react-icons/fa";
 import { BsBootstrapFill } from "react-icons/bs";
 import {
   SiJavascript,
@@ -34,6 +34,7 @@ const tools = [
   [SiDocker, "Docker", "#2e9eff"],
   [FaGitAlt, "Git", "#ff6746"],
   [FaGithub, "GitHub", "currentColor"],
+  [FaAws, "AWS", "#ff9900"],
 ] as const;
 export const Tech = () => {
   const { language } = useContext(LanguageContext);
@@ -45,7 +46,11 @@ export const Tech = () => {
       </h2>
       <div>
         {tools.map(([Icon, name, color]) => (
-          <span title={name} key={name}>
+          <span
+            title={name}
+            key={name}
+            className={name === "AWS" ? "col-span-2 aspect-auto" : undefined}
+          >
             <Icon aria-label={name} color={color} />
           </span>
         ))}
