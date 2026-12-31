@@ -6,7 +6,7 @@ export const Age = ({ language }: { language: Language }) => {
   const [age, setAge] = useState(19);
 
   useEffect(() => {
-    if (age >= 27) return;
+    if (age >= 28) return;
     const timer = setTimeout(() => setAge(age + 1), 200);
     return () => clearTimeout(timer);
   }, [age]);
