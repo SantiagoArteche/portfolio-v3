@@ -135,12 +135,6 @@
   .tech h2 svg {
     @apply text-[24px] text-mint;
   }
-  .tech div {
-    @apply mt-[15px] grid grid-cols-9 gap-[5px] tablet:mt-0 tablet:gap-2 desktop:gap-3;
-  }
-  .tech span {
-    @apply grid aspect-square place-items-center rounded-[9px] border border-edge bg-canvas text-[clamp(18px,5.5vw,28px)] tablet:aspect-auto tablet:h-10 tablet:rounded-[13px] tablet:text-[22px] laptop:h-[43px] laptop:text-[27px] desktop:h-[49px];
-  }
   .stat {
     @apply flex flex-col items-center justify-center gap-1 p-2 text-[13px] font-bold tablet:col-span-2 laptop:text-[14px] desktop:p-panel desktop:text-[16px];
   }
