@@ -18,7 +18,7 @@ export const Grid = () => {
   const { language } = useContext(LanguageContext);
   return (
     <>
-      <main className="bento grid grid-cols-2 grid-rows-[auto_144px_130px_auto_155px_132px_auto_122px_118px] gap-grid tablet:grid-cols-12 tablet:grid-rows-[300px_174px_150px_128px] laptop:grid-rows-[320px_185px_155px_126px] desktop:grid-rows-[350px_210px_176px_136px]">
+      <main className="bento grid grid-cols-2 grid-rows-[auto_144px_130px_auto_155px_132px_auto_122px_118px] gap-grid tablet:grid-cols-12 tablet:grid-rows-[300px_minmax(174px,auto)_150px_128px] laptop:grid-rows-[320px_minmax(185px,auto)_155px_126px] desktop:grid-rows-[350px_minmax(210px,auto)_176px_136px]">
         <AboutMe language={language} />
         <ProjectsGrid language={language} />
         <Github />
