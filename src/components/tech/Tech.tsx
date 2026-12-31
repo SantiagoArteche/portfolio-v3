@@ -1,3 +1,6 @@
+import { translate } from "../../languages";
+import { useContext } from "react";
+import { LanguageContext } from "../../Context";
 import { IoLogoReact, IoLogoNodejs } from "react-icons/io5";
 import { FaGitAlt, FaGithub, FaJava } from "react-icons/fa";
 import { BsBootstrapFill } from "react-icons/bs";
@@ -32,18 +35,21 @@ const tools = [
   [FaGitAlt, "Git", "#ff6746"],
   [FaGithub, "GitHub", "currentColor"],
 ] as const;
-export const Tech = () => (
-  <section className="card tech">
-    <h2>
-      <FiLayers />
-      Tech stack
-    </h2>
-    <div>
-      {tools.map(([Icon, name, color]) => (
-        <span title={name} key={name}>
-          <Icon aria-label={name} color={color} />
-        </span>
-      ))}
-    </div>
-  </section>
-);
+export const Tech = () => {
+  const { language } = useContext(LanguageContext);
+  return (
+    <section className="card tech">
+      <h2>
+        <FiLayers />
+        {translate(language, "home_stack")}
+      </h2>
+      <div>
+        {tools.map(([Icon, name, color]) => (
+          <span title={name} key={name}>
+            <Icon aria-label={name} color={color} />
+          </span>
+        ))}
+      </div>
+    </section>
+  );
+};

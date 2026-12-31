@@ -1,3 +1,4 @@
+import { translate } from "../../languages";
 import type { Language } from "../../Context";
 import { FiArrowUpRight } from "react-icons/fi";
 export const EnglishLevel = ({ language }: { language: Language }) => (
@@ -9,6 +10,6 @@ export const EnglishLevel = ({ language }: { language: Language }) => (
   >
     <FiArrowUpRight className="arrow" />
     <strong>C2</strong>
-    {language === "ES" ? "Nivel de inglés" : "English level"}
+    {translate(language, "home_english")}
   </a>
 );

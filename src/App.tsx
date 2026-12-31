@@ -1,3 +1,4 @@
+import { translate } from "./languages";
 import { useContext, useEffect } from "react";
 import {
   Route,
@@ -21,14 +22,10 @@ function Portfolio() {
   const { pathname } = useLocation();
   useEffect(() => {
     document.documentElement.lang = language.toLowerCase();
-    document.title =
-      pathname === "/projects"
-        ? language === "ES"
-          ? "Portafolio - Proyectos"
-          : "Portfolio - Projects"
-        : language === "ES"
-          ? "Portafolio"
-          : "Portfolio";
+    document.title = translate(
+      language,
+      pathname === "/projects" ? "page_projects" : "page_home",
+    );
   }, [language, pathname]);
   return (
     <div className="site" data-theme={darkMode}>

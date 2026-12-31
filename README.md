@@ -29,3 +29,10 @@ npm run dev
 - `npm run lint` runs ESLint on TypeScript and TSX files.
 - `npm run build` checks types and builds the production site in `dist/`.
 - `npm run preview` serves the production build locally.
+
+## Translations
+
+The files in `src/languages` use flat `section_message` keys. Add each key to both
+`es-AR-language.json` and `en-GB-language.json`, then call
+`translate(language, "home_greeting")` with the current language from React context.
+Run `npm run typecheck` to catch missing or unknown keys.

@@ -1,6 +1,7 @@
 import { createContext, useState, type PropsWithChildren } from "react";
 
-export type Language = "ES" | "EN";
+import type { Language } from "../languages";
+export type { Language } from "../languages";
 
 export const LanguageContext = createContext<{
   language: Language;
@@ -13,13 +14,16 @@ export const LanguageContext = createContext<{
 });
 
 export const LanguageContextProvider = ({ children }: PropsWithChildren) => {
-  const [language, setLanguage] = useState<Language>(
-    localStorage.getItem("language") === JSON.stringify("ES") ? "EN" : "ES"
-  );
+  const [language, setLanguage] = useState<Language>(() => {
+    const stored = localStorage.getItem("language");
+    // Older versions stored the previous language as a JSON string.
+    return stored === "EN" || stored === JSON.stringify("ES") ? "EN" : "ES";
+  });
 
   const changeLanguage = () => {
-    setLanguage(language === "ES" ? "EN" : "ES");
-    localStorage.setItem("language", JSON.stringify(language));
+    const next = language === "ES" ? "EN" : "ES";
+    setLanguage(next);
+    localStorage.setItem("language", next);
   };
   const data = { changeLanguage, language };
 

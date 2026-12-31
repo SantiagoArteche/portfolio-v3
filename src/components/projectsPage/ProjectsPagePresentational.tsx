@@ -1,3 +1,4 @@
+import { translate } from "../../languages";
 import { useState } from "react";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import type { Language } from "../../Context";
@@ -41,12 +42,10 @@ export const ProjectCard = ({
           <a key={repo} href={repo} target="_blank" rel="noreferrer">
             <FiGithub />
             {repositories.length === 1
-              ? language === "ES"
-                ? "Código"
-                : "Source"
+              ? translate(language, "projects_code")
               : i === 0
-                ? "Frontend"
-                : "Backend"}
+                ? translate(language, "projects_frontend")
+                : translate(language, "projects_backend")}
           </a>
         ))}
       </div>
