@@ -1,17 +1,27 @@
-import { createContext, useState } from "react";
+import { createContext, useState, type PropsWithChildren } from "react";
 
-export const LanguageContext = createContext();
+export type Language = "ES" | "EN";
 
-export const LanguageContextProvider = ({ children }) => {
-  const [language, setLanguage] = useState(
-    JSON.parse(localStorage.getItem("language")) === "ES" ? "EN" : "ES" || "ES"
+export const LanguageContext = createContext<{
+  language: Language;
+  changeLanguage: () => void;
+}>({
+  language: "ES",
+  changeLanguage: () => {
+    throw new Error("Missing LanguageContextProvider");
+  },
+});
+
+export const LanguageContextProvider = ({ children }: PropsWithChildren) => {
+  const [language, setLanguage] = useState<Language>(
+    localStorage.getItem("language") === JSON.stringify("ES") ? "EN" : "ES"
   );
 
   const changeLanguage = () => {
-    language === "ES" ? setLanguage("EN") : setLanguage("ES");
+    setLanguage(language === "ES" ? "EN" : "ES");
     localStorage.setItem("language", JSON.stringify(language));
   };
-  let data = { changeLanguage, language };
+  const data = { changeLanguage, language };
 
   return (
     <LanguageContext.Provider value={data}>{children}</LanguageContext.Provider>

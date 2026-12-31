@@ -1,35 +1,19 @@
-import { Box } from "@mui/material";
 import { useState, useEffect, useContext } from "react";
 import { WeatherPresentational } from "./WeatherPresentational";
 import { DarkModeContext } from "../../Context";
+
 export const Weather = () => {
-  let time = new Date();
-  let hour = time.getHours().toString();
-  let minutes = time.getMinutes().toString();
-  if (hour < 10) hour = `0${hour}`;
-  if (minutes < 10) minutes = `0${minutes}`;
-  const timer = `${hour}:${minutes}`;
-
-  const [weather, setWeather] = useState([]);
-  const [degrees, setDegrees] = useState("");
-  const [currentTime, setCurrentTime] = useState(timer);
+  const [time, setTime] = useState(() => new Date());
+  const [degrees, setDegrees] = useState<string | null>(null);
   const { darkMode } = useContext(DarkModeContext);
+  const hour = time.getHours().toString().padStart(2, "0");
+  const minutes = time.getMinutes().toString().padStart(2, "0");
+  const isNight = time.getHours() >= 20 || time.getHours() < 6;
 
-  const updateTime = () => {
-    let time = new Date();
-    let hour = time.getHours().toString();
-    let minutes = time.getMinutes().toString();
-    setCurrentTime(
-      `${hour < 10 ? `0${hour}` : hour}:${
-        minutes < 10 ? `0${minutes}` : minutes
-      }`
-    );
-  };
-  setInterval(updateTime, 15000);
-
-  const night = ["20", "21", "22", "23", "00", "01", "02", "03", "04", "05"];
-
-  const isNight = night.find((el) => el === hour);
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 15000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const APIkey = "39d19eac955bc798e83d7f0bc5496d55";
@@ -38,23 +22,26 @@ export const Weather = () => {
     fetch(
       `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${long}&appid=${APIkey}`
     )
-      .then((res) => res.json())
-      .then((data) => setWeather(data));
+      .then((res) => res.ok ? res.json() : null)
+      .then((data: unknown) => {
+        if (data && typeof data === "object" && "main" in data) {
+          const main = data.main;
+          if (main && typeof main === "object" && "temp" in main && typeof main.temp === "number") {
+            setDegrees((main.temp - 273.15).toFixed(0));
+            return;
+          }
+        }
+        setDegrees(null);
+      })
+      .catch(() => setDegrees(null));
   }, []);
-
-  useEffect(() => {
-    if (weather) {
-      setDegrees((weather.main?.temp - 273.15).toFixed(0));
-    }
-  }, [weather]);
 
   return (
     <WeatherPresentational
-      Box={Box}
       isNight={isNight}
       hour={hour}
       darkMode={darkMode}
-      currentTime={currentTime}
+      currentTime={`${hour}:${minutes}`}
       degrees={degrees}
     />
   );

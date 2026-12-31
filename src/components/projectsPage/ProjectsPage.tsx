@@ -2,6 +2,9 @@ import { useContext, useEffect, useState } from "react";
 import { DarkModeContext, LanguageContext } from "../../Context";
 import { ProjectsPagePresentational } from "./ProjectsPagePresentational";
 
+type Project = "calendar" | "journal" | "asoc" | "gif" | "fitness" | "am" | "ober" | "eJs";
+export type ProjectViews = Record<Project, "none" | "tech" | "repo">;
+
 export const ProjectsPage = () => {
   const { darkMode } = useContext(DarkModeContext);
   const { language } = useContext(LanguageContext);
@@ -9,10 +12,7 @@ export const ProjectsPage = () => {
   document.title =
     language === "ES" ? "Portafolio - Proyectos" : "Portfolio - Projects";
 
-  const [
-    { calendar, journal, asoc, gif, fitness, am, ober, eJs },
-    setContentView,
-  ] = useState({
+  const [contentView, setContentView] = useState<ProjectViews>({
     calendar: "none",
     journal: "none",
     asoc: "none",
@@ -22,10 +22,6 @@ export const ProjectsPage = () => {
     ober: "none",
     eJs: "none",
   });
-
-  const handleContentView = (project) => {
-    setContentView(project);
-  };
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.scrollTo) {
@@ -37,16 +33,8 @@ export const ProjectsPage = () => {
     <ProjectsPagePresentational
       darkMode={darkMode}
       language={language}
-      calendar={calendar}
-      journal={journal}
-      asoc={asoc}
-      gif={gif}
-      fitness={fitness}
-      am={am}
-      ober={ober}
-      eJs={eJs}
-      setContentView={setContentView}
-      handleContentView={handleContentView}
+      {...contentView}
+      handleContentView={setContentView}
     />
   );
 };

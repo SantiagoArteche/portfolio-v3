@@ -1,19 +1,29 @@
-import { createContext, useState } from "react";
+import { createContext, useState, type PropsWithChildren } from "react";
 
-export const DarkModeContext = createContext();
+export type DarkMode = "black" | "white";
 
-export const DarkModeContextProvider = ({ children }) => {
-  const [darkMode, setDarkMode] = useState(
-    JSON.parse(localStorage.getItem("darkMode")) === "black"
+export const DarkModeContext = createContext<{
+  darkMode: DarkMode;
+  changeDarkMode: () => void;
+}>({
+  darkMode: "black",
+  changeDarkMode: () => {
+    throw new Error("Missing DarkModeContextProvider");
+  },
+});
+
+export const DarkModeContextProvider = ({ children }: PropsWithChildren) => {
+  const [darkMode, setDarkMode] = useState<DarkMode>(
+    localStorage.getItem("darkMode") === JSON.stringify("black")
       ? "white"
-      : "black" || "black"
+      : "black"
   );
 
   const changeDarkMode = () => {
-    darkMode === "black" ? setDarkMode("white") : setDarkMode("black");
+    setDarkMode(darkMode === "black" ? "white" : "black");
     localStorage.setItem("darkMode", JSON.stringify(darkMode));
   };
-  let data = { darkMode, changeDarkMode };
+  const data = { darkMode, changeDarkMode };
   return (
     <DarkModeContext.Provider value={data}>{children}</DarkModeContext.Provider>
   );

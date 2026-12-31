@@ -1,11 +1,21 @@
+import { Box } from "@mui/material";
+import type { DarkMode } from "../../Context";
+
+type Props = {
+  degrees: string | null;
+  isNight: boolean;
+  hour: string;
+  darkMode: DarkMode;
+  currentTime: string;
+};
+
 export const WeatherPresentational = ({
   degrees,
   isNight,
-  Box,
   hour,
   darkMode,
   currentTime,
-}) => {
+}: Props) => {
   return (
     <Box
       sx={{
@@ -54,7 +64,7 @@ export const WeatherPresentational = ({
                 },
               }}
             >
-              {degrees ? `${degrees}°C` : "Loading..."}
+              {degrees !== null ? `${degrees}°C` : "—"}
             </Box>
           </Box>
           <Box

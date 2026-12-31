@@ -1,6 +1,14 @@
+import type { DarkMode, Language } from "../../Context";
+import type { ProjectViews } from "./ProjectsPage";
 import { ArrowBack, ArrowForward, ArrowOutward } from "@mui/icons-material/";
 import { Link } from "react-router-dom";
 import { Box } from "@mui/material";
+
+type Props = ProjectViews & {
+  darkMode: DarkMode;
+  language: Language;
+  handleContentView: (views: ProjectViews) => void;
+};
 
 export const ProjectsPagePresentational = ({
   darkMode,
@@ -14,7 +22,7 @@ export const ProjectsPagePresentational = ({
   ober,
   eJs,
   handleContentView,
-}) => {
+}: Props) => {
   return (
     <>
       <Box

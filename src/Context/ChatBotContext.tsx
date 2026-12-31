@@ -1,11 +1,21 @@
-import { createContext, useState } from "react";
+import { createContext, useState, type PropsWithChildren } from "react";
 
-export const ChatBotContext = createContext();
+export type ChatDisplay = "none" | "block";
 
-export const ChatBotContextProvider = ({ children }) => {
-  const [chatOn, setChatOn] = useState("none");
+export const ChatBotContext = createContext<{
+  chatOn: ChatDisplay;
+  changeChatState: () => void;
+}>({
+  chatOn: "none",
+  changeChatState: () => {
+    throw new Error("Missing ChatBotContextProvider");
+  },
+});
+
+export const ChatBotContextProvider = ({ children }: PropsWithChildren) => {
+  const [chatOn, setChatOn] = useState<ChatDisplay>("none");
   const changeChatState = () => {
-    chatOn === "none" ? setChatOn("block") : setChatOn("none");
+    setChatOn(chatOn === "none" ? "block" : "none");
   };
   const data = { changeChatState, chatOn };
   return (

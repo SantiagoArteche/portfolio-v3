@@ -1,6 +1,7 @@
+import type { Language } from "../../Context";
 import { Box } from "@mui/material";
 
-export const AboutMe = ({ language }) => {
+export const AboutMe = ({ language }: { language: Language }) => {
   return (
     <Box
       component="div"
