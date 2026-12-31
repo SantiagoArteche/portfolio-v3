@@ -105,3 +105,11 @@ it("opens and closes the chat without submitting a request", async () => {
   await user.click(within(dialog).getByRole("button", { name: "Cerrar" }));
   expect(dialog).not.toBeVisible();
 });
+
+it("links WhatsApp to the Argentine mobile number in international format", () => {
+  render(<App />);
+  expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute(
+    "href",
+    "https://wa.me/5493413650110",
+  );
+});
