@@ -3,10 +3,6 @@ import { useFormik } from "formik";
 import { useState, useContext } from "react";
 import { ChatBotContext, LanguageContext } from "../../Context";
 import { ChatBotIntPresentational } from "./ChatBotIntPresentational";
-import { GoogleGenerativeAI } from "@google/generative-ai";
-
-const genAI = new GoogleGenerativeAI(import.meta.env.VITE_API_KEY ?? "");
-const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
 export const ChatBotInt = () => {
   const [message, setMessage] = useState("");
@@ -27,8 +23,16 @@ export const ChatBotInt = () => {
       setMessage("");
       setThinking(true);
       try {
-        const result = await model.generateContent(prompt);
-        setMessage(result.response.text().replace(/[*#]/g, ""));
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: prompt.trim() }),
+        });
+        if (!response.ok) throw new Error("Chat unavailable");
+        const { text } = await response.json();
+        if (typeof text !== "string" || !text.trim())
+          throw new Error("Empty reply");
+        setMessage(text.replace(/[*#]/g, ""));
       } catch {
         setMessage(translate(language, "chat_error"));
       } finally {

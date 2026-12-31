@@ -40,3 +40,15 @@ The files in `src/languages` use flat `section_message` keys. Add each key to bo
 `es-AR-language.json` and `en-GB-language.json`, then call
 `translate(language, "home_greeting")` with the current language from React context.
 Run `npm run typecheck` to catch missing or unknown keys.
+
+## Chat configuration
+
+The browser sends a prompt to the Vercel Function at `/api/chat`. Set
+`GEMINI_API_KEY` as a sensitive environment variable in Vercel for each
+deployment environment that needs chat. Redeploy after changing it.
+Revoke any key previously shipped as `VITE_API_KEY` and delete that variable.
+
+For local chat development, set `GEMINI_API_KEY` in an ignored `.env.local`
+and run `npx vercel dev` from the linked project. Vite alone serves the UI.
+The public endpoint can consume Gemini quota. Configure provider quotas and
+a Vercel Firewall rate limit for `/api/chat` before enabling public access.

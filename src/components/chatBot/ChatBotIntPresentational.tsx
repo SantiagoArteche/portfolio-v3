@@ -58,6 +58,7 @@ export const ChatBotIntPresentational = ({
           <input
             type="text"
             name="prompt"
+            maxLength={1000}
             value={values.prompt}
             onChange={handleChange}
             aria-label={translate(language, "chat_question")}

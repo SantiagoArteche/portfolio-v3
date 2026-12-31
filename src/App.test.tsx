@@ -96,6 +96,27 @@ it("keeps the location and hides invalid temperatures when the weather request f
   expect(screen.queryByText(/°C/)).not.toBeInTheDocument();
 });
 
+it("sends only the prompt to the chat function and handles service errors", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole("button", { name: "Chat" }));
+  const dialog = within(screen.getByRole("dialog"));
+  const input = dialog.getByRole("textbox");
+  vi.mocked(fetch).mockResolvedValueOnce(
+    Response.json({ text: "**Saludos**" }),
+  );
+  await user.type(input, " Hola {Enter}");
+  expect(await dialog.findByText("Saludos")).toBeVisible();
+  expect(fetch).toHaveBeenLastCalledWith("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt: "Hola" }),
+  });
+  vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 503 }));
+  await user.type(input, "Otra pregunta{Enter}");
+  expect(await dialog.findByText(/No pude responder/)).toBeVisible();
+});
+
 it("opens and closes the chat without submitting a request", async () => {
   const user = userEvent.setup();
   render(<App />);
