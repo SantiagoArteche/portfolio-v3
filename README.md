@@ -30,6 +30,7 @@ npm run dev
 
 - `npm run typecheck` checks types without generating files.
 - `npm run lint` runs ESLint on TypeScript and TSX files.
+- `npm test` runs the React Testing Library suite with Vitest and jsdom.
 - `npm run build` checks types and builds the production site in `dist/`.
 - `npm run preview` serves the production build locally.
 
