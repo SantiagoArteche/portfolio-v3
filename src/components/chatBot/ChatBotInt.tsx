@@ -1,18 +1,15 @@
-import { Box, Button, Input } from "@mui/material";
-import HighlightOffIcon from "@mui/icons-material/HighlightOff";
-import SendIcon from "@mui/icons-material/Send";
 import { useFormik } from "formik";
 import { useState, useContext } from "react";
 import { ChatBotContext, LanguageContext } from "../../Context";
 import { ChatBotIntPresentational } from "./ChatBotIntPresentational";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const genAI = new GoogleGenerativeAI(import.meta.env.VITE_API_KEY);
+const genAI = new GoogleGenerativeAI(import.meta.env.VITE_API_KEY ?? "");
 const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
 export const ChatBotInt = () => {
   const [message, setMessage] = useState("");
-  const [messageSend, setMessageSend] = useState(null);
+  const [messageSend, setMessageSend] = useState<string | null>(null);
   const [thinking, setThinking] = useState(false);
   const { changeChatState, chatOn } = useContext(ChatBotContext);
   const { language } = useContext(LanguageContext);
@@ -47,11 +44,6 @@ export const ChatBotInt = () => {
   });
   return (
     <ChatBotIntPresentational
-      Box={Box}
-      Button={Button}
-      Input={Input}
-      HighlightOffIcon={HighlightOffIcon}
-      SendIcon={SendIcon}
       message={message}
       messageSend={messageSend}
       thinking={thinking}

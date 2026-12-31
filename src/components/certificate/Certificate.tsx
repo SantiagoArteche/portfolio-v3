@@ -1,6 +1,7 @@
+import type { Language } from "../../Context";
 import { Box } from "@mui/material";
 import { FaExternalLinkAlt } from "react-icons/fa";
-export const Certificate = ({ language }) => {
+export const Certificate = ({ language }: { language: Language }) => {
   return (
     <Box
       component={"a"}

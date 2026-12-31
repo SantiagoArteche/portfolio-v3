@@ -1,19 +1,29 @@
+import { Box, Button, Input } from "@mui/material";
+import HighlightOffIcon from "@mui/icons-material/HighlightOff";
+import SendIcon from "@mui/icons-material/Send";
+import type { FormikProps } from "formik";
+import type { ChatDisplay, Language } from "../../Context";
+
+type Props = Pick<FormikProps<{ prompt: string }>, "handleSubmit" | "handleChange" | "values"> & {
+  chatOn: ChatDisplay;
+  changeChatState: () => void;
+  messageSend: string | null;
+  message: string;
+  thinking: boolean;
+  language: Language;
+};
+
 export const ChatBotIntPresentational = ({
-  Box,
   chatOn,
   changeChatState,
-  Input,
   handleSubmit,
-  HighlightOffIcon,
   handleChange,
   messageSend,
   message,
   thinking,
-  Button,
-  SendIcon,
   language,
   values,
-}) => {
+}: Props) => {
   const windowWidth = window.innerWidth;
   return (
     <Box

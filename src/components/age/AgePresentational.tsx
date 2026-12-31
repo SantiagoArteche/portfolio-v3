@@ -1,4 +1,7 @@
-export const AgePresentational = ({ language, Box, age }) => {
+import { Box } from "@mui/material";
+import type { Language } from "../../Context";
+
+export const AgePresentational = ({ language, age }: { language: Language; age: number }) => {
   return (
     <Box
       component="div"
