@@ -9,8 +9,7 @@
 The portfolio uses React, Vite and TypeScript in strict mode.
 
 - React Router DOM
-- Material UI
-- Animate.css
+- Tailwind CSS
 - Formik
 - React Icons
 
