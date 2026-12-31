@@ -15,11 +15,15 @@ export const ProjectCard = ({
   const [loaded, setLoaded] = useState(false);
   const { url, image, name, repositories, stack } = project;
   return (
-    <article className="card project">
+    <article className="card project flex flex-col gap-[18px] p-[18px]">
       <a href={url} target="_blank" rel="noreferrer">
-        <div className="cover" aria-hidden="true">
+        <div
+          className="cover relative grid aspect-[2.55] place-items-center overflow-hidden rounded-[14px] text-[#18152a]"
+          aria-hidden="true"
+        >
           <strong>{name}</strong>
           <img
+            className="absolute z-1 size-full object-cover object-top"
             src={image}
             alt=""
             loading="lazy"
@@ -27,17 +31,22 @@ export const ProjectCard = ({
             onLoad={() => setLoaded(true)}
           />
         </div>
-        <h2>
+        <h2 className="mt-[18px] justify-between gap-3">
           {name}
           <FiArrowUpRight />
         </h2>
       </a>
-      <ul>
+      <ul className="flex flex-wrap gap-[5px]">
         {stack.map((item) => (
-          <li key={item}>{item}</li>
+          <li
+            className="rounded-xl bg-canvas px-2.5 py-[5px] text-[13px] text-muted"
+            key={item}
+          >
+            {item}
+          </li>
         ))}
       </ul>
-      <div className="sources">
+      <div className="sources mt-auto flex items-center gap-[22px]">
         {repositories.map((repo, i) => (
           <a key={repo} href={repo} target="_blank" rel="noreferrer">
             <FiGithub />

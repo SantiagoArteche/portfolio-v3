@@ -7,7 +7,7 @@ export const AgePresentational = ({
   language: Language;
   age: number;
 }) => (
-  <section className="card stat age">
+  <section className="card stat age bg-[#f9d796] text-[#412b0d]">
     <strong>{age}</strong>
     {translate(language, "home_age")}
   </section>
