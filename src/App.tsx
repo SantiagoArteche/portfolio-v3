@@ -1,4 +1,4 @@
-import { translate } from "./languages";
+import { pageMetadata } from "./metadata";
 import { useContext, useEffect } from "react";
 import {
   Route,
@@ -22,10 +22,21 @@ function Portfolio() {
   const { pathname } = useLocation();
   useEffect(() => {
     document.documentElement.lang = language.toLowerCase();
-    document.title = translate(
+    const { title, url, meta, openGraph, schema } = pageMetadata(
+      pathname,
       language,
-      pathname === "/projects" ? "page_projects" : "page_home",
     );
+    document.title = title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    for (const [key, value] of Object.entries({ ...meta, ...openGraph })) {
+      document
+        .querySelector(`meta[name="${key}"], meta[property="${key}"]`)
+        ?.setAttribute("content", value);
+    }
+    const structuredData = document.querySelector(
+      'script[type="application/ld+json"]',
+    );
+    if (structuredData) structuredData.textContent = JSON.stringify(schema);
   }, [language, pathname]);
   return (
     <div
