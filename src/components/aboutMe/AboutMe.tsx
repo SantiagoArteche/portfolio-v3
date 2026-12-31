@@ -1,60 +1,44 @@
 import type { Language } from "../../Context";
-import { Box } from "@mui/material";
+import { FiCode } from "react-icons/fi";
 
-export const AboutMe = ({ language }: { language: Language }) => {
+// A bundle of curves forms the folded ribbon on the introduction card.
+const ribbon = Array.from({ length: 68 }, (_, i) => {
+  const t = i / 67;
   return (
-    <Box
-      component="div"
-      sx={{
-        gridArea: "aboutMe",
-        bgcolor: "#161c908a",
-        display: "flex",
-        alignItems: "end",
-        textAlign: { sm: "center", md: "start" },
-        borderRadius: 3,
-        padding: 2,
-      }}
-    >
-      <Box component="div" sx={{ color: "white" }}>
-        <Box
-          component={"h1"}
-          sx={{
-            textAlign: { xs: "center", md: "start" },
-            fontSize: {
-              xs: "1.5rem",
-              sm: "2.5rem",
-              md: "3rem",
-              lg: "3.6rem",
-            },
-            marginBottom: { xs: 2.6, sm: 2, md: 0 },
-          }}
-        >
-          {language === "ES" ? "Hola, Soy Santiago " : "Hello, I'm Santiago "}
-        </Box>
-        <Box
-          component={"p"}
-          sx={{
-            fontSize: {
-              xs: "0.7rem",
-              sm: "1.2rem",
-              md: "1.6rem",
-              lg: "1.8rem",
-            },
-            marginRight: {
-              xs: 0,
-              sm: "1rem",
-              md: "13rem",
-              lg: "18rem",
-              xl: "25.5rem",
-            },
-            marginTop: 1,
-          }}
-        >
-          {language === "ES"
-            ? "Desarrollador Fullstack apasionado por Javascript y Java. Me encanta aprender y experimentar con nuevas tecnologías, y tengo un gran ojo para los detalles. Siempre me esfuerzo al máximo para ofrecer resultados de alta calidad."
-            : "Full stack developer passionate about Javascript and Java. I love learning and experimenting with new technologies, and I have a great eye for detail. I always put my all into my work to deliver high quality results."}
-        </Box>
-      </Box>
-    </Box>
+    <path
+      key={i}
+      d={`M ${-50 + 130 * t} 440 C ${65 + 260 * t} ${100 + 210 * t} ${90 + 110 * t} ${45 - 110 * t} ${225 + 55 * t} ${95 + 92 * t} S ${380 - 35 * t} ${410 - 200 * t} 520 ${-50 + 180 * t}`}
+    />
   );
-};
+});
+export const AboutMe = ({ language }: { language: Language }) => (
+  <section className="card intro">
+    <svg className="ribbon" viewBox="0 0 440 380" aria-hidden="true">
+      <defs>
+        <linearGradient id="silk" x1="0" x2=".9" y1=".9" y2=".15">
+          <stop stopColor="#64efbb" stopOpacity="0" />
+          <stop offset=".42" stopColor="#6ff7ba" />
+          <stop offset=".76" stopColor="#4cd9ab" />
+          <stop offset="1" stopColor="#bdffdb" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#silk)" strokeWidth="1.15" fill="none">
+        {ribbon}
+      </g>
+    </svg>
+    <div className="role">
+      <FiCode />
+      Full Stack Developer
+    </div>
+    <h1>
+      {language === "ES" ? "Hola, soy" : "Hi, I’m"}
+      <br />
+      Santiago<span>.</span>
+    </h1>
+    <p>
+      {language === "ES"
+        ? "Desarrollo aplicaciones web con JavaScript y Java. Me gusta explorar nuevas tecnologías y cuidar cada detalle."
+        : "I build web apps with JavaScript and Java. I love exploring new technologies and getting the details right."}
+    </p>
+  </section>
+);

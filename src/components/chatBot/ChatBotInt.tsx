@@ -19,25 +19,23 @@ export const ChatBotInt = () => {
       prompt: "",
     },
 
-    onSubmit: async (datos) => {
-      if (datos.prompt !== "") {
-        resetForm();
-        setMessageSend(datos.prompt);
-        setMessage("");
-        setTimeout(() => {
-          setThinking(true);
-        }, 400);
-
-        const result = await model.generateContent(datos.prompt);
-        const response = await result.response;
-        const text = response.text();
-
-        setTimeout(() => {
-          setMessage(
-            text.split("**").join("").split("*").join("").split("##").join("")
-          );
-          setThinking(false);
-        }, 700);
+    onSubmit: async ({ prompt }) => {
+      if (!prompt.trim() || thinking) return;
+      resetForm();
+      setMessageSend(prompt);
+      setMessage("");
+      setThinking(true);
+      try {
+        const result = await model.generateContent(prompt);
+        setMessage(result.response.text().replace(/[*#]/g, ""));
+      } catch {
+        setMessage(
+          language === "ES"
+            ? "No pude responder. Intentá de nuevo más tarde."
+            : "I couldn't reply. Please try again later.",
+        );
+      } finally {
+        setThinking(false);
       }
     },
     validateOnChange: false,

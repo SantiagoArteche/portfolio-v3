@@ -1,40 +1,35 @@
-import { useContext, useEffect, useState } from "react";
-import { DarkModeContext, LanguageContext } from "../../Context";
-import { ProjectsPagePresentational } from "./ProjectsPagePresentational";
-
-type Project = "calendar" | "journal" | "asoc" | "gif" | "fitness" | "am" | "ober" | "eJs";
-export type ProjectViews = Record<Project, "none" | "tech" | "repo">;
+import { useEffect, useContext } from "react";
+import { Link } from "react-router-dom";
+import { FiArrowLeft } from "react-icons/fi";
+import { LanguageContext } from "../../Context";
+import { ProjectCard } from "./ProjectsPagePresentational";
+import { projects } from "./projects";
 
 export const ProjectsPage = () => {
-  const { darkMode } = useContext(DarkModeContext);
   const { language } = useContext(LanguageContext);
-
-  document.title =
-    language === "ES" ? "Portafolio - Proyectos" : "Portfolio - Projects";
-
-  const [contentView, setContentView] = useState<ProjectViews>({
-    calendar: "none",
-    journal: "none",
-    asoc: "none",
-    gif: "none",
-    fitness: "none",
-    am: "none",
-    ober: "none",
-    eJs: "none",
-  });
-
   useEffect(() => {
-    if (typeof window !== "undefined" && window.scrollTo) {
-      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-    }
+    window.scrollTo(0, 0);
   }, []);
-
   return (
-    <ProjectsPagePresentational
-      darkMode={darkMode}
-      language={language}
-      {...contentView}
-      handleContentView={setContentView}
-    />
+    <main>
+      <div className="page-title">
+        <Link to="/" aria-label={language === "ES" ? "Volver" : "Back"}>
+          <FiArrowLeft />
+        </Link>
+        <h1>
+          {language === "ES" ? "Proyectos" : "Projects"}
+          <span>.</span>
+        </h1>
+      </div>
+      <div className="work">
+        {projects.map((project) => (
+          <ProjectCard
+            key={project.url}
+            project={project}
+            language={language}
+          />
+        ))}
+      </div>
+    </main>
   );
 };
