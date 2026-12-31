@@ -1,44 +1,31 @@
-# Portfolio Santiago Arteche
+# Santiago Arteche’s portfolio
 
-### Link: https://portfolioarteche.vercel.app/
+[View the live portfolio](https://portfolioarteche.vercel.app/)
 
-![](https://res.cloudinary.com/santiago-arteche/image/upload/v1705105086/Your_Repositories_-_Google_Chrome_12_1_2024_21_16_14_xvy6t0.png)
+![Santiago Arteche’s portfolio](https://res.cloudinary.com/santiago-arteche/image/upload/v1705105086/Your_Repositories_-_Google_Chrome_12_1_2024_21_16_14_xvy6t0.png)
 
-# Librerias Utilizadas
+## Tech stack
 
-### -React Router Dom
+The portfolio uses React, Vite and TypeScript in strict mode.
 
-### -MaterialUI
+- React Router DOM
+- Material UI
+- Animate.css
+- Formik
+- React Icons
 
-### -Animate CSS
+## Run locally
 
-### -Formik
-
-### -React Icons
-
-# Iniciar Proyecto De Manera Local
-
-```
+```sh
 git clone https://github.com/SantiagoArteche/portfolio-v3.git
-```
-
-```
 cd portfolio-v3
-```
-
-```
 npm ci
-```
-
-```
 npm run dev
 ```
 
-## Validación
+## Check and build
 
-El proyecto usa React, Vite y TypeScript en modo estricto.
-
-- `npm run typecheck` comprueba los tipos sin generar archivos.
-- `npm run lint` ejecuta ESLint sobre los archivos TypeScript y TSX.
-- `npm run build` comprueba los tipos y genera la versión de producción en `dist/`.
-- `npm run preview` sirve localmente la versión compilada.
+- `npm run typecheck` checks types without generating files.
+- `npm run lint` runs ESLint on TypeScript and TSX files.
+- `npm run build` checks types and builds the production site in `dist/`.
+- `npm run preview` serves the production build locally.
