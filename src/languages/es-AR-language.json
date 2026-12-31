@@ -17,11 +17,13 @@
   "home_greeting": "Hola, soy",
   "home_role": "Desarrollador Full Stack",
   "home_stack": "Tecnologías",
-  "page_home": "Portafolio",
-  "page_projects": "Portafolio - Proyectos",
   "projects_back": "Volver",
   "projects_backend": "Backend",
   "projects_code": "Código",
   "projects_frontend": "Frontend",
-  "projects_title": "Proyectos"
+  "projects_title": "Proyectos",
+  "seo_homeTitle": "Santiago Arteche | Desarrollador Full Stack",
+  "seo_homeDescription": "Conocé el trabajo de Santiago Arteche, desarrollador Full Stack de Rosario. Explorá sus proyectos con JavaScript y Java, su experiencia y su currículum.",
+  "seo_projectsTitle": "Proyectos web | Santiago Arteche",
+  "seo_projectsDescription": "Explorá las aplicaciones web de Santiago Arteche, desde tiendas en línea hasta herramientas de organización. Consultá demos, tecnologías y código fuente."
 }

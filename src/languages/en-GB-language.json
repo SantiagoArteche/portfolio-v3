@@ -17,11 +17,13 @@
   "home_greeting": "Hi, I’m",
   "home_role": "Full Stack Developer",
   "home_stack": "Tech stack",
-  "page_home": "Portfolio",
-  "page_projects": "Portfolio - Projects",
   "projects_back": "Back",
   "projects_backend": "Backend",
   "projects_code": "Source",
   "projects_frontend": "Frontend",
-  "projects_title": "Projects"
+  "projects_title": "Projects",
+  "seo_homeTitle": "Santiago Arteche | Full Stack Developer",
+  "seo_homeDescription": "Explore the work of Santiago Arteche, a full stack developer in Rosario, Argentina. Browse his JavaScript and Java projects, experience and résumé.",
+  "seo_projectsTitle": "Web projects | Santiago Arteche",
+  "seo_projectsDescription": "Explore web applications by Santiago Arteche, from online stores to productivity tools. Browse live demos, technologies and source code."
 }
