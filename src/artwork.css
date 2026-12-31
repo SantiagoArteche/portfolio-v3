@@ -1,0 +1,168 @@
+.layers {
+  --lift: 34px;
+  @variant tablet {
+    --lift: 44px;
+  }
+}
+
+/* Artwork uses custom masks, gradients and perspective transforms. */
+.card.intro {
+  background:
+    radial-gradient(ellipse at 86% 58%, #133e32, transparent 51%), #161c1c;
+}
+.ribbon {
+  mask-image: linear-gradient(0deg, transparent 12%, #000 40%);
+  @variant tablet {
+    mask-image: linear-gradient(90deg, transparent 0%, #000 31%);
+  }
+}
+.pixels {
+  mask-image: linear-gradient(transparent, #000 38%);
+}
+.weather {
+  background: linear-gradient(140deg, #234f9d, #739be4 60%, #ffdda5);
+}
+.cover {
+  background: linear-gradient(125deg, #9067fb, #ddd3ff);
+}
+.intro:before,
+.projects:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: radial-gradient(#ffffff26 0.85px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(90deg, transparent 22%, black);
+}
+.projects:before {
+  mask-image: none;
+  background-image: radial-gradient(#48279635 0.8px, transparent 1px);
+}
+.layers i {
+  grid-area: 1/1;
+  @apply w-[56%] tablet:w-[52%] laptop:w-[45%];
+  aspect-ratio: 1;
+  border-radius: 19%;
+  background: linear-gradient(135deg, #8267e0, #351392 67%, #9672ff);
+  border: 2px solid #ffffff99;
+  transform: translateY(var(--lift)) scaleY(0.56) rotate(45deg);
+  box-shadow: 6px 6px 0 #422799;
+}
+.layers i + i {
+  transform: scaleY(0.56) rotate(45deg);
+  background: linear-gradient(135deg, #efe6ffae, #9873ffca, #c0acff);
+  box-shadow:
+    6px 6px 0 #7855e9,
+    18px 18px 35px #2b127d99;
+}
+.layers i:last-child {
+  transform: translateY(calc(-1 * var(--lift))) scaleY(0.56) rotate(45deg);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #fff, #e1d5ff 67%, #fff);
+  box-shadow:
+    6px 6px 0 #c0aaf9,
+    16px 16px 32px #5c31b786;
+}
+.layers svg {
+  width: 55%;
+  height: 55%;
+  stroke-width: 2.3;
+  color: #5632bf;
+}
+.layers svg {
+  transform: rotate(-45deg) scaleY(1.4);
+}
+.weather.night {
+  background: linear-gradient(140deg, #111d40, #474f9a 65%, #ac83c6);
+}
+.sky,
+.sky:before,
+.sky:after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.sky i {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  right: 17%;
+  top: 17%;
+  border-radius: 50%;
+  background: #fff1be;
+  box-shadow:
+    0 0 0 12px #fff1,
+    0 0 0 25px #fff1,
+    0 0 60px #ffe485;
+}
+.sky:before,
+.sky:after {
+  content: "";
+  background: #223e83ab;
+  clip-path: polygon(
+    0 85%,
+    24% 67%,
+    34% 69%,
+    42% 52%,
+    46% 54%,
+    58% 36%,
+    66% 51%,
+    70% 48%,
+    75% 60%,
+    90% 32%,
+    100% 47%,
+    100% 100%,
+    0 100%
+  );
+}
+.sky:after {
+  background: linear-gradient(15deg, #11204a, #2b5194);
+  clip-path: polygon(
+    0 53%,
+    12% 68%,
+    18% 62%,
+    37% 79%,
+    45% 74%,
+    55% 81%,
+    64% 69%,
+    70% 65%,
+    80% 48%,
+    86% 51%,
+    100% 30%,
+    100% 100%,
+    0 100%
+  );
+}
+.cover:before,
+.cover:after {
+  content: "";
+  position: absolute;
+  top: 55%;
+  right: -15%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 45%;
+  background: repeating-radial-gradient(
+    closest-side,
+    #fff7,
+    transparent 1px,
+    transparent 6px
+  );
+  transform: skew(-30deg);
+}
+.cover:after {
+  top: auto;
+  bottom: 57%;
+  right: 48%;
+}
+.project:nth-child(4n + 2) .cover {
+  background: linear-gradient(140deg, #4ad9a0, #c4fbed);
+}
+.project:nth-child(4n + 3) .cover {
+  background: linear-gradient(135deg, #ffa774, #ffe3a8);
+}
+.project:nth-child(4n) .cover {
+  background: linear-gradient(140deg, #7eb2ff, #b7eeff);
+}

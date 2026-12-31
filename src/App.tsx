@@ -31,11 +31,21 @@ function Portfolio() {
           : "Portfolio";
   }, [language, pathname]);
   return (
-    <div className="site" data-theme={darkMode}>
-      <div className="shell">
-        <header>
-          <Link to="/" className="brand">
-            <img src="/profileimg.jpg" alt="" />
+    <div
+      className="site min-h-screen bg-canvas px-[4vw] pb-6 text-ink tablet:px-[3vw] tablet:pb-12 laptop:px-[4vw]"
+      data-theme={darkMode}
+    >
+      <div className="shell mx-auto max-w-[1160px]">
+        <header className="flex h-20 items-center gap-[7px] tablet:h-[106px] tablet:gap-3">
+          <Link
+            to="/"
+            className="brand mr-auto flex items-center gap-2 font-heading text-[14px] font-bold tracking-[-0.8px] phone:text-[16px] tablet:gap-3 tablet:text-[20px]"
+          >
+            <img
+              className="size-7 rounded-full border border-edge phone:size-[34px] tablet:size-[42px]"
+              src="/profileimg.jpg"
+              alt=""
+            />
             Santiago Arteche
           </Link>
           <Language />

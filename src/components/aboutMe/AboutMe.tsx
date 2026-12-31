@@ -12,8 +12,12 @@ const ribbon = Array.from({ length: 68 }, (_, i) => {
   );
 });
 export const AboutMe = ({ language }: { language: Language }) => (
-  <section className="card intro">
-    <svg className="ribbon" viewBox="0 0 440 380" aria-hidden="true">
+  <section className="card intro col-span-2 flex flex-col justify-center p-[19px] text-white phone:p-6 tablet:col-span-8 tablet:p-[5%] laptop:p-[5.5%]">
+    <svg
+      className="ribbon absolute -right-[15%] top-[37%] -z-1 w-[65%] -translate-y-1/2 tablet:-right-[13%] tablet:top-1/2 tablet:w-[58%] laptop:-right-[8%]"
+      viewBox="0 0 440 380"
+      aria-hidden="true"
+    >
       <defs>
         <linearGradient id="silk" x1="0" x2=".9" y1=".9" y2=".15">
           <stop stopColor="#64efbb" stopOpacity="0" />
@@ -26,7 +30,7 @@ export const AboutMe = ({ language }: { language: Language }) => (
         {ribbon}
       </g>
     </svg>
-    <div className="role">
+    <div className="role flex items-center gap-[9px] font-heading text-[13px] font-semibold tracking-[0.15px] text-[#7befbe] tablet:text-[15px] [&>svg]:text-[22px]">
       <FiCode />
       Full Stack Developer
     </div>

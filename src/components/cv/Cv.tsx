@@ -6,7 +6,7 @@ export const Cv = () => {
   const { language } = useContext(LanguageContext);
   return (
     <a
-      className="card tile cv"
+      className="card tile cv bg-[#97efcc] text-[#0c372c] tablet:col-span-3"
       href={
         language === "ES"
           ? "/CV-SANTIAGOARTECHE.pdf"

@@ -21,7 +21,7 @@ export const ProjectsPage = () => {
           <span>.</span>
         </h1>
       </div>
-      <div className="work">
+      <div className="work grid gap-grid tablet:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard
             key={project.url}
