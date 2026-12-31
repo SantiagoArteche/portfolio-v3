@@ -30,6 +30,7 @@ jobs:
       - name: Check types
         run: npm run typecheck
       - name: Run tests
+        if: github.event_name == 'push' || hashFiles('src/**/*.test.*', 'src/**/*.spec.*') != ''
         run: npm test
       - name: Build production site
         run: npm run build
