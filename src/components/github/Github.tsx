@@ -1,47 +1,27 @@
-import { Box } from "@mui/material";
-import { useContext } from "react";
-import { FaExternalLinkAlt } from "react-icons/fa";
-import { DarkModeContext } from "../../Context";
-export const Github = () => {
-  const { darkMode } = useContext(DarkModeContext);
-  return (
-    <Box
-      component={"a"}
-      href="https://github.com/SantiagoArteche"
-      target="_blank"
-      aria-label="github-link"
-      sx={{
-        gridArea: "github",
-        backgroundImage:
-          darkMode === "black"
-            ? `linear-gradient(to bottom, rgba(10, 10, 10, 0.607), rgba(10, 10, 10, 0.607)), url(githubGiph_iboahp.gif)`
-            : `linear-gradient(to bottom, rgba(10, 10, 10, 0.07), rgba(10, 10, 10, 0.007)), url(githubGiph_iboahp.gif)`,
-        backgroundRepeat: "no-repeat",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        borderRadius: 3,
-        ":hover": {
-          transform: {
-            xs: "scale(1.01)",
-            sm: "scale(1.02)",
-            md: "scale(1.03)",
-            lg: "scale(1.035)",
-          },
-        },
-        transition: "0.5s",
-      }}
-    >
-      <Box
-        sx={{
-          position: "relative",
-          width: 7,
-          fontSize: { xs: "15px", sm: "18px", md: "20px" },
-          left: { xs: 265, sm: 353, md: 395, lg: 532, xl: 615 },
-          top: 8,
-        }}
-      >
-        <FaExternalLinkAlt color="white" />
-      </Box>
-    </Box>
-  );
-};
+import { FaGithub } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
+export const Github = () => (
+  <a
+    className="card github"
+    href="https://github.com/SantiagoArteche"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <h2>
+      <FaGithub />
+      GitHub
+    </h2>
+    <FiArrowUpRight className="arrow" />
+    <div className="pixels" aria-hidden="true">
+      {Array.from({ length: 210 }, (_, i) => (
+        <i
+          key={i}
+          style={{
+            opacity:
+              Math.pow(Math.abs(Math.sin(i * i * 55.8)), 5) * 0.94 + 0.06,
+          }}
+        />
+      ))}
+    </div>
+  </a>
+);

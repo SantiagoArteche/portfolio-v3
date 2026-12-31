@@ -1,14 +1,18 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 import { WeatherPresentational } from "./WeatherPresentational";
-import { DarkModeContext } from "../../Context";
+
+const rosarioTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "America/Argentina/Cordoba",
+  hour: "2-digit",
+  minute: "2-digit",
+});
 
 export const Weather = () => {
   const [time, setTime] = useState(() => new Date());
   const [degrees, setDegrees] = useState<string | null>(null);
-  const { darkMode } = useContext(DarkModeContext);
-  const hour = time.getHours().toString().padStart(2, "0");
-  const minutes = time.getMinutes().toString().padStart(2, "0");
-  const isNight = time.getHours() >= 20 || time.getHours() < 6;
+  const currentTime = rosarioTime.format(time);
+  const hour = Number(currentTime.slice(0, 2));
+  const isNight = hour >= 20 || hour < 6;
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 15000);
@@ -20,13 +24,18 @@ export const Weather = () => {
     const lat = "-32.9595004";
     const long = "-60.6615415";
     fetch(
-      `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${long}&appid=${APIkey}`
+      `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${long}&appid=${APIkey}`,
     )
-      .then((res) => res.ok ? res.json() : null)
+      .then((res) => (res.ok ? res.json() : null))
       .then((data: unknown) => {
         if (data && typeof data === "object" && "main" in data) {
           const main = data.main;
-          if (main && typeof main === "object" && "temp" in main && typeof main.temp === "number") {
+          if (
+            main &&
+            typeof main === "object" &&
+            "temp" in main &&
+            typeof main.temp === "number"
+          ) {
             setDegrees((main.temp - 273.15).toFixed(0));
             return;
           }
@@ -39,9 +48,7 @@ export const Weather = () => {
   return (
     <WeatherPresentational
       isNight={isNight}
-      hour={hour}
-      darkMode={darkMode}
-      currentTime={`${hour}:${minutes}`}
+      currentTime={currentTime}
       degrees={degrees}
     />
   );

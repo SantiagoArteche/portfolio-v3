@@ -1,4 +1,3 @@
-import { Box } from "@mui/material";
 import { IoLogoReact, IoLogoNodejs } from "react-icons/io5";
 import { FaGitAlt, FaGithub, FaJava } from "react-icons/fa";
 import { BsBootstrapFill } from "react-icons/bs";
@@ -14,47 +13,37 @@ import {
   SiDocker,
   SiMysql,
 } from "react-icons/si";
-
-export const Tech = () => {
-  return (
-    <Box
-      sx={{
-        gridArea: "tech",
-        bgcolor: "#161c908a",
-        borderRadius: 3,
-        gap: { xs: 1, lg: 2 },
-        fontSize: {
-          xs: "1.6rem",
-          sm: "2rem",
-          md: "2.32rem",
-          lg: "2.7rem",
-          xl: "2.9rem",
-        },
-        padding: {
-          xs: 1,
-          sm: 2,
-        },
-        display: "flex",
-        justifyContent: "space-between",
-        flexWrap: "wrap",
-      }}
-    >
-      <BsBootstrapFill color="#9461fb" />
-      <SiTailwindcss color="rgb(13,202,240)" />
-      <SiJavascript color="yellow" />
-      <SiTypescript color="rgb(13,110,253)" />
-      <FaJava color="#1e88e5" />
-      <IoLogoReact color="rgb(13,202,240)" />
-      <SiAngular color="rgb(190, 29, 29)" />
-      <SiSpring color="green" />
-      <IoLogoNodejs color="green" />
-      <SiExpress color="white" />
-      <SiMysql color="white" />
-      <SiMongodb color="green" />
-      <SiPostgresql color="rgb(13,110,253)" />
-      <SiDocker color="rgb(13,110,253)" />
-      <FaGitAlt color="#dc3545" />
-      <FaGithub color="white" />
-    </Box>
-  );
-};
+import { FiLayers } from "react-icons/fi";
+const tools = [
+  [IoLogoReact, "React", "#52d4f8"],
+  [SiTypescript, "TypeScript", "#418ee9"],
+  [SiJavascript, "JavaScript", "#ffe146"],
+  [SiAngular, "Angular", "#ff4169"],
+  [SiTailwindcss, "Tailwind CSS", "#37c6f2"],
+  [BsBootstrapFill, "Bootstrap", "#a77bff"],
+  [FaJava, "Java", "#f38c49"],
+  [SiSpring, "Spring", "#77c749"],
+  [IoLogoNodejs, "Node.js", "#78c863"],
+  [SiExpress, "Express", "currentColor"],
+  [SiMongodb, "MongoDB", "#51c76e"],
+  [SiPostgresql, "PostgreSQL", "#629ed5"],
+  [SiMysql, "MySQL", "#539ec7"],
+  [SiDocker, "Docker", "#2e9eff"],
+  [FaGitAlt, "Git", "#ff6746"],
+  [FaGithub, "GitHub", "currentColor"],
+] as const;
+export const Tech = () => (
+  <section className="card tech">
+    <h2>
+      <FiLayers />
+      Tech stack
+    </h2>
+    <div>
+      {tools.map(([Icon, name, color]) => (
+        <span title={name} key={name}>
+          <Icon aria-label={name} color={color} />
+        </span>
+      ))}
+    </div>
+  </section>
+);
