@@ -2,7 +2,11 @@
 
 [View the live portfolio](https://portfolioarteche.vercel.app/)
 
-![Santiago Arteche’s portfolio](https://res.cloudinary.com/santiago-arteche/image/upload/v1705105086/Your_Repositories_-_Google_Chrome_12_1_2024_21_16_14_xvy6t0.png)
+## Screenshots
+
+| Desktop · Dark theme | Mobile · Light theme |
+| --- | --- |
+| [![Portfolio on desktop](docs/screenshots/desktop.jpg)](docs/screenshots/desktop.jpg) | [<img src="docs/screenshots/mobile.jpg" alt="Portfolio on mobile" width="160">](docs/screenshots/mobile.jpg) |
 
 ## Tech stack
 
