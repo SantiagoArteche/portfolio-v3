@@ -1,3 +1,4 @@
+import { translate } from "../../languages";
 import { FiArrowUpRight } from "react-icons/fi";
 import { FiAward } from "react-icons/fi";
 import type { Language } from "../../Context";
@@ -12,9 +13,7 @@ export const Certificate = ({ language }: { language: Language }) => {
       <FiAward />
       <div>
         <small>Coderhouse</small>
-        {language === "ES"
-          ? "Desarrollador Full Stack"
-          : "Full Stack Developer"}
+        {translate(language, "home_role")}
       </div>
       <FiArrowUpRight className="arrow" />
     </a>

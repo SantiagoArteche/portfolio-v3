@@ -1,3 +1,4 @@
+import { translate } from "../../languages";
 import { useFormik } from "formik";
 import { useState, useContext } from "react";
 import { ChatBotContext, LanguageContext } from "../../Context";
@@ -29,11 +30,7 @@ export const ChatBotInt = () => {
         const result = await model.generateContent(prompt);
         setMessage(result.response.text().replace(/[*#]/g, ""));
       } catch {
-        setMessage(
-          language === "ES"
-            ? "No pude responder. Intentá de nuevo más tarde."
-            : "I couldn't reply. Please try again later.",
-        );
+        setMessage(translate(language, "chat_error"));
       } finally {
         setThinking(false);
       }

@@ -1,3 +1,4 @@
+import { translate } from "../../languages";
 import type { Language } from "../../Context";
 export const AgePresentational = ({
   language,
@@ -8,6 +9,6 @@ export const AgePresentational = ({
 }) => (
   <section className="card stat age">
     <strong>{age}</strong>
-    {language === "ES" ? "Años" : "Years old"}
+    {translate(language, "home_age")}
   </section>
 );

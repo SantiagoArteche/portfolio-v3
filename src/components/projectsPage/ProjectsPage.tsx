@@ -1,3 +1,4 @@
+import { translate } from "../../languages";
 import { useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowLeft } from "react-icons/fi";
@@ -13,11 +14,11 @@ export const ProjectsPage = () => {
   return (
     <main>
       <div className="page-title">
-        <Link to="/" aria-label={language === "ES" ? "Volver" : "Back"}>
+        <Link to="/" aria-label={translate(language, "projects_back")}>
           <FiArrowLeft />
         </Link>
         <h1>
-          {language === "ES" ? "Proyectos" : "Projects"}
+          {translate(language, "projects_title")}
           <span>.</span>
         </h1>
       </div>

@@ -1,3 +1,4 @@
+import { translate } from "../../languages";
 import { useEffect, useRef } from "react";
 import { FiSend, FiX } from "react-icons/fi";
 import type { FormikProps } from "formik";
@@ -31,28 +32,27 @@ export const ChatBotIntPresentational = ({
     if (chatOn === "block") dialog.current?.showModal();
     else dialog.current?.close();
   }, [chatOn]);
-  const es = language === "ES";
   return (
-    <dialog ref={dialog} aria-label="Chat" onCancel={changeChatState}>
+    <dialog
+      ref={dialog}
+      aria-label={translate(language, "chat_title")}
+      onCancel={changeChatState}
+    >
       <form onSubmit={handleSubmit}>
         <h2>
-          Chat{" "}
+          {translate(language, "chat_title")}
           <button
             type="button"
             onClick={changeChatState}
-            aria-label={es ? "Cerrar" : "Close"}
+            aria-label={translate(language, "chat_close")}
           >
             <FiX />
           </button>
         </h2>
-        <p>
-          {es
-            ? "Hola, soy el bot de Santiago. ¿Qué te gustaría saber?"
-            : "Hi, I'm Santiago’s bot. What would you like to know?"}
-        </p>
+        <p>{translate(language, "chat_welcome")}</p>
         {messageSend && <p className="question">{messageSend}</p>}
         <div role="status">
-          {thinking ? (es ? "Pensando…" : "Thinking…") : message}
+          {thinking ? translate(language, "chat_thinking") : message}
         </div>
         <div className="composer">
           <input
@@ -60,12 +60,12 @@ export const ChatBotIntPresentational = ({
             name="prompt"
             value={values.prompt}
             onChange={handleChange}
-            aria-label={es ? "Pregunta" : "Question"}
-            placeholder={es ? "Escribí tu pregunta…" : "Ask a question…"}
+            aria-label={translate(language, "chat_question")}
+            placeholder={translate(language, "chat_placeholder")}
           />
           <button
             disabled={thinking || !values.prompt.trim()}
-            aria-label={es ? "Enviar" : "Send"}
+            aria-label={translate(language, "chat_send")}
           >
             <FiSend />
           </button>

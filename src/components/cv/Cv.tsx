@@ -1,3 +1,4 @@
+import { translate } from "../../languages";
 import { FiArrowUpRight } from "react-icons/fi";
 import { FiFileText } from "react-icons/fi";
 import { useContext } from "react";
@@ -17,7 +18,8 @@ export const Cv = () => {
     >
       <FiFileText />
       <div>
-        <small>PDF</small>Curriculum Vitae
+        <small>PDF</small>
+        {translate(language, "home_cv")}
       </div>
       <FiArrowUpRight className="arrow" />
     </a>

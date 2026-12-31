@@ -1,3 +1,4 @@
+import { translate } from "../../languages";
 import type { Language } from "../../Context";
 import { FiCode } from "react-icons/fi";
 
@@ -28,17 +29,13 @@ export const AboutMe = ({ language }: { language: Language }) => (
     </svg>
     <div className="role">
       <FiCode />
-      Full Stack Developer
+      {translate(language, "home_role")}
     </div>
     <h1>
-      {language === "ES" ? "Hola, soy" : "Hi, I’m"}
+      {translate(language, "home_greeting")}
       <br />
       Santiago<span>.</span>
     </h1>
-    <p>
-      {language === "ES"
-        ? "Desarrollo aplicaciones web con JavaScript y Java. Me gusta explorar nuevas tecnologías y cuidar cada detalle."
-        : "I build web apps with JavaScript and Java. I love exploring new technologies and getting the details right."}
-    </p>
+    <p>{translate(language, "home_bio")}</p>
   </section>
 );

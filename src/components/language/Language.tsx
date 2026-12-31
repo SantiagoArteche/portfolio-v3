@@ -1,3 +1,4 @@
+import { translate } from "../../languages";
 import { useContext } from "react";
 import { LanguageContext } from "../../Context";
 export const Language = () => {
@@ -5,8 +6,8 @@ export const Language = () => {
   return (
     <button
       className="language"
-      aria-label="language-button"
-      title={language === "ES" ? "Switch to English" : "Cambiar a español"}
+      aria-label={translate(language, "header_language")}
+      title={translate(language, "header_language")}
       onClick={changeLanguage}
     >
       {["ES", "EN"].map((value) => (
