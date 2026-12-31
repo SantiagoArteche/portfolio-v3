@@ -55,9 +55,14 @@ it("authenticates with a server header and returns only the reply", async () => 
     body: '{"text":"Hi!"}',
   });
   const [url, options] = upstream.mock.calls[0];
+  expect(url).toContain("/models/gemini-3-flash-preview:generateContent");
+  const payload = JSON.parse(options.body);
+  expect(payload.generationConfig.thinkingConfig).toEqual({
+    thinkingLevel: "MINIMAL",
+  });
   expect(options.headers["x-goog-api-key"]).toBe("test-secret");
   expect(url + options.body).not.toContain("test-secret");
-  expect(JSON.parse(options.body).contents[0].parts).toEqual([
+  expect(payload.contents[0].parts).toEqual([
     { text: "Hello" },
   ]);
 });
