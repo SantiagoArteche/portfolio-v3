@@ -2,8 +2,7 @@ import { translate } from "../../languages";
 import { useContext } from "react";
 import { LanguageContext } from "../../Context";
 import { IoLogoReact, IoLogoNodejs } from "react-icons/io5";
-import { FaAws, FaGitAlt, FaGithub, FaJava } from "react-icons/fa";
-import { BsBootstrapFill } from "react-icons/bs";
+import { FaAws, FaGitAlt, FaGithub, FaJava, FaLinux } from "react-icons/fa";
 import {
   SiJavascript,
   SiMongodb,
@@ -23,7 +22,6 @@ const tools = [
   [SiJavascript, "JavaScript", "#ffe146"],
   [SiAngular, "Angular", "#ff4169"],
   [SiTailwindcss, "Tailwind CSS", "#37c6f2"],
-  [BsBootstrapFill, "Bootstrap", "#a77bff"],
   [FaJava, "Java", "#f38c49"],
   [SiSpring, "Spring", "#77c749"],
   [IoLogoNodejs, "Node.js", "#78c863"],
@@ -32,6 +30,7 @@ const tools = [
   [SiPostgresql, "PostgreSQL", "#629ed5"],
   [SiMysql, "MySQL", "#539ec7"],
   [SiDocker, "Docker", "#2e9eff"],
+  [FaLinux, "Linux", "currentColor"],
   [FaGitAlt, "Git", "#ff6746"],
   [FaGithub, "GitHub", "currentColor"],
   [FaAws, "AWS", "#ff9900"],
